@@ -8,3 +8,5 @@ golden/*/checkpoints/
 build/
 *.elf
 __pycache__/
+build/
+.build_hash_*

@@ -13,7 +13,14 @@ version in `hfim.yaml`, not vendored.
 
     pipx install git+ssh://git@github.com/HI-REST/hfim-core@v1.1
     git clone git@github.com:HI-REST/hfim-sim-qemu.git && (cd hfim-sim-qemu && ./build.sh)
+    git clone git@github.com:HI-REST/hfim-sdk.git
     hfim doctor            # says what is missing, if anything
+
+    ../hfim-sdk/build.sh benchmarks/fibonacci
+
+The build step compiles `main.c` against the injection contract and
+links it with the boot code in `startup/riscv64/`, leaving an ELF under
+`benchmarks/fibonacci/build/`. Everything after that works on the ELF.
 
     hfim golden fibonacci --config campaigns/fibonacci-register.yaml
     hfim run campaigns/fibonacci-register.yaml
@@ -29,7 +36,8 @@ tells you what each one did.
 |---|---|
 | `hfim.yaml` | what this template is and what it pins: core range, simulator, board, startup |
 | `board.yaml` | the C906 board description core reads |
-| `startup/` | the bare-metal boot for this platform: `start.S` and the linker script |
+| `startup/<arch>/` | the bare-metal boot for this board: `start.S` and the linker script |
+| `modules/` | board drivers a benchmark can use: UART, clocks, C906 cache and CSR helpers |
 | `benchmarks/fibonacci/` | one benchmark: `main.c` and its `fim.yaml` (what to observe) |
 | `campaigns/` | one campaign: ten register flips, seed 7 |
 

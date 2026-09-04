@@ -11,12 +11,15 @@ simulator: hfim-sim-qemu@9.2.2
 
 board: board.yaml
 
-# The bare-metal startup this platform links against. Core provides the
-# contract (hfim.h, fim_init/fim_exit); the platform provides the boot.
+# The bare-metal boot for this board: where RAM starts and how the machine
+# comes up. It lives here because it is board-specific, and a fork
+# targeting different hardware is expected to change it. The injection
+# contract (hfim.h, fim_init/fim_exit) comes from hfim-sdk instead.
 startup:
   arch: riscv64
-  start: startup/start.S
-  linker: startup/linker.ld
+  dir: startup/riscv64
+  start: startup/riscv64/start.S
+  linker: startup/riscv64/link.ld
   build_target: qemu-bare
 
 # Where the bulk of a campaign goes. The small tier stays in git; see
