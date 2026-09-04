@@ -1,0 +1,25 @@
+# A first campaign: 10 single-bit flips in the integer registers of a
+# 64-number Fibonacci chain. Every value depends on the previous two, so a
+# flip that lands propagates to the end; that makes it a good first run to
+# see masked and sdc in the same set of outcomes.
+#
+#   hfim golden fibonacci --config campaigns/fibonacci-register.yaml
+#   hfim run campaigns/fibonacci-register.yaml
+
+campaign_name: fibonacci-register
+benchmark: fibonacci
+
+simulator: hfim-sim-qemu@9.2.2
+simulator_backend: qemu
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [register]
+target_registers: [x10, x11, x12, x13, x14, x15]
+fault_model: single_bit_flip
+injection_mode: icount
+
+timeout: 120
+output_dir: results

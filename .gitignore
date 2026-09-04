@@ -1,0 +1,10 @@
+# The small tier of a campaign is committed (injections.csv, faultlist.json,
+# metadata.json, provenance.json, report.tsv, classification.json); the
+# per-injection tree goes to the results store. See `hfim results push`.
+results/*/injection_*/
+results/*/m5out/
+results/*/checkpoints/
+golden/*/checkpoints/
+build/
+*.elf
+__pycache__/

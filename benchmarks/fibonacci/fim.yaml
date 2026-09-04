@@ -1,0 +1,13 @@
+# The benchmark's own contract: what to watch, and where it lives.
+# A campaign says how to inject; this says what "correct" means.
+
+observable_outputs:
+  comparison: exact
+  variables:
+    - name: result
+      type: uint64_t[64]
+
+# Bracket result[] for memory injection. Ignored for register campaigns.
+# Re-derive after editing main.c:  riscv64-unknown-elf-nm build/*.elf | grep result
+memory_start: 0x7DDD0
+memory_end:   0x7DFD0
