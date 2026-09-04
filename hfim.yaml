@@ -8,6 +8,8 @@ description: Allwinner Nezha C906, RISC-V RV64, single core, on QEMU.
 # Pinned so a campaign forked from this template reproduces years later.
 core: ">=1.1,<2"
 simulator: hfim-sim-qemu@9.2.2
+sdk: hfim-sdk@1.0        # what compiles a benchmark: the build script and
+                         # the fim_init/fim_exit contract it links against
 
 board: board.yaml
 
