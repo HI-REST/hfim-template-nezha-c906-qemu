@@ -10,3 +10,7 @@ build/
 __pycache__/
 build/
 .build_hash_*
+
+# runtime output, not part of the template
+logs/
+benchmarks/*/build/
