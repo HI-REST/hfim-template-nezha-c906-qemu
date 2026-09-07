@@ -22,6 +22,13 @@ The build step compiles `main.c` against the injection contract and
 links it with the boot code in `startup/riscv64/`, leaving an ELF under
 `benchmarks/fibonacci/build/`. Everything after that works on the ELF.
 
+That needs a RISC-V cross compiler, which the `hfim-sim-qemu` image
+already carries. On a machine without one on `PATH`, run the build step
+inside it instead:
+
+    docker run --rm -v "$PWD/..:/w" hfim-sim-qemu:9.2.2 \
+      bash -c 'cd /w/my-campaigns && /w/hfim-sdk/build.sh benchmarks/fibonacci'
+
     hfim golden fibonacci --config campaigns/fibonacci-register.yaml
     hfim run campaigns/fibonacci-register.yaml
 
