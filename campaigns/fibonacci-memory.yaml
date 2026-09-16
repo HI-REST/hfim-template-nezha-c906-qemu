@@ -1,0 +1,31 @@
+# A memory campaign: 20 single-bit flips into the benchmark's data.
+#
+# memory_start/memory_end take a section name and resolve it from the
+# built ELF, so they stay correct when the program changes. For this
+# benchmark .bss is exactly result[], the 64-number Fibonacci chain.
+#
+#   hfim golden fibonacci --config campaigns/fibonacci-memory.yaml
+#   hfim run campaigns/fibonacci-memory.yaml
+#
+# What counts as a wrong answer comes from benchmarks/fibonacci/fim.yaml.
+
+campaign_name: fibonacci-memory
+benchmark: fibonacci
+
+simulator: hfim-sim-qemu@9.2.2
+simulator_backend: qemu
+
+seed: 7
+num_injections: 20
+num_workers: 1
+
+# One campaign injects one kind of fault: a memory campaign carries no
+# target_registers, and a register campaign carries no memory window.
+target_types: [memory]
+memory_start: .bss
+memory_end: .bss
+fault_model: single_bit_flip
+injection_mode: icount
+
+timeout: 120
+output_dir: results
