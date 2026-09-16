@@ -17,7 +17,7 @@
 #include "printf.h"
 #include "c_string.h"
 #include "crc.h"
-#include "fim_exit.h"
+#include "hfim.h"
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdint.h> 
