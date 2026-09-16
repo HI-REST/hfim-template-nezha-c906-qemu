@@ -1,4 +1,4 @@
-# The benchmark's own contract: what to watch, and where it lives.
+# The benchmark's own contract: what to watch.
 # A campaign says how to inject; this says what "correct" means.
 #
 # A campaign inherits this file, so a campaign that does not declare
@@ -7,7 +7,7 @@
 observable_outputs:
   comparison: exact
   variables:
+    # Type and size come from the ELF. Declare `type:` only when the
+    # toolchain gets it wrong, or for a pointer whose target is the
+    # thing to compare.
     - name: result
-      # The declared type is load-bearing: DWARF reports this array as
-      # 8 bytes, so dropping it compares one element instead of 64.
-      type: uint64_t[64]
