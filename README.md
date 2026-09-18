@@ -11,7 +11,7 @@ version in `hfim.yaml`, not vendored.
 
 ## Ten minutes from clone to first campaign
 
-    pipx install git+ssh://git@github.com/HI-REST/hfim-core@v1.2
+    pipx install git+ssh://git@github.com/HI-REST/hfim-core@v1.2.1
     git clone git@github.com:HI-REST/hfim-sim-qemu.git && (cd hfim-sim-qemu && ./build.sh)
     git clone git@github.com:HI-REST/hfim-sdk.git
     hfim doctor            # says what is missing, if anything
