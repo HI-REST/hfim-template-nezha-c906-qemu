@@ -21,5 +21,8 @@ target_registers: [x10, x11, x12, x13, x14, x15]
 fault_model: single_bit_flip
 injection_mode: icount
 
-timeout: 120
+# Derived from the golden run: 1.5x what the fault-free run took, with a
+# 30s floor that covers simulator and debugger start-up. A fixed number
+# here is a guess that costs real time on every injection that hangs.
+timeout: auto
 output_dir: results
