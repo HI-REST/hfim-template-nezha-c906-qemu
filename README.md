@@ -11,10 +11,12 @@ version in `hfim.yaml`, not vendored.
 
 ## Ten minutes from clone to first campaign
 
-    pipx install git+ssh://git@github.com/HI-REST/hfim-core@v1.2.1
-    git clone git@github.com:HI-REST/hfim-sim-qemu.git && (cd hfim-sim-qemu && ./build.sh)
-    git clone git@github.com:HI-REST/hfim-sdk.git
-    hfim doctor            # says what is missing, if anything
+Install the tool, a simulator and the SDK first:
+[Install](https://github.com/HI-REST/hfim-docs/blob/main/docs/start-here/install.md)
+covers all three, and names the version to use. `hfim doctor` says what
+is still missing.
+
+Then, from this directory:
 
     ../hfim-sdk/build.sh benchmarks/fibonacci
 
