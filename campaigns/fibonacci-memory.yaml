@@ -12,7 +12,7 @@
 campaign_name: fibonacci-memory
 benchmark: fibonacci
 
-simulator: hfim-sim-qemu@9.2.2
+simulator: hfim-sim-qemu@9.2.3
 simulator_backend: qemu
 
 seed: 7

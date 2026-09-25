@@ -28,7 +28,7 @@ That needs a RISC-V cross compiler, which the `hfim-sim-qemu` image
 already carries. On a machine without one on `PATH`, run the build step
 inside it instead:
 
-    docker run --rm -v "$PWD/..:/w" hfim-sim-qemu:9.2.2 \
+    docker run --rm -v "$PWD/..:/w" hfim-sim-qemu:9.2.3 \
       bash -c 'cd /w/my-campaigns && /w/hfim-sdk/build.sh benchmarks/fibonacci'
 
     hfim golden fibonacci --config campaigns/fibonacci-register.yaml
