@@ -2,7 +2,7 @@
 
 A ready-to-run HFIM setup for the Allwinner Nezha C906: RISC-V RV64,
 single core, on QEMU. This is the stable, most-exercised platform in the
-framework, and the right place to start.
+framework, and the right place to begin.
 
 **Fork this repository** (or use it as a GitHub template) to begin a
 campaign repository of your own. Nothing here is a dependency: the fork is
