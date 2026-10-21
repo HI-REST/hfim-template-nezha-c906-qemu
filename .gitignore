@@ -14,3 +14,9 @@ build/
 # runtime output, not part of the template
 logs/
 benchmarks/*/build/
+
+# what hfim keeps for this machine alone; never committed
+.hfim/local/
+.hfim/hash-cache.json
+# an entry of a batch while it runs; left behind only if hfim is killed
+.hfim-batch-*.yaml
