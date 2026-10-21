@@ -36,13 +36,14 @@ carries. `hfim run` builds inside that image on its own. XuanTie publishes
 the compiler for x86-64 only, so on an Apple Silicon Mac the image cannot
 run it yet.
 
-    hfim golden fibonacci --config campaigns/fibonacci-register.yaml
-    hfim run campaigns/fibonacci-register.yaml
+    hfim run campaigns/fibonacci/register.yaml
 
-The golden run is the reference: the same benchmark with no fault, whose
-output every injected run is compared against. Then ten single-bit flips
-land in the integer registers, and `results/<campaign-id>/injections.csv`
-tells you what each one did.
+`hfim run` measures the golden run first: the same benchmark with no
+fault, whose output every injected run is compared against. Then ten
+single-bit flips land in the integer registers, and
+`results/<campaign-id>/injections.csv` tells you what each one did.
+`campaigns/fibonacci/memory.yaml` flips bits in the benchmark's data
+instead.
 
 ## What is in here
 
@@ -52,16 +53,25 @@ tells you what each one did.
 | `board.yaml` | the C906 board description core reads |
 | `startup/<arch>/` | the bare-metal boot for this board: `start.S` and the linker script |
 | `modules/` | board drivers a benchmark can use: UART, clocks, C906 cache and CSR helpers |
-| `benchmarks/fibonacci/` | one benchmark: `main.c` and its `fim.yaml` (what to observe) |
-| `campaigns/` | one campaign: ten register flips, seed 7 |
+| `benchmarks/fibonacci/` | one benchmark: its code, `main.c`, and nothing else |
+| `campaigns/fibonacci/fibonacci.yaml` | what every campaign of fibonacci shares: the benchmark and what to observe |
+| `campaigns/fibonacci/register.yaml` | a campaign: ten register flips, seed 7; it includes `fibonacci.yaml` |
+| `campaigns/fibonacci/memory.yaml` | a campaign: twenty flips in `result[]`; it includes `fibonacci.yaml` |
+
+A campaign file names the files it shares settings with under `include:`,
+by paths relative to itself. The file you run wins: an included file only
+fills what the campaign leaves unset, and among the files of one
+`include:` list the first one listed wins.
 
 ## Adding your own benchmark
 
-Copy `benchmarks/fibonacci` and edit two files. In `main.c`, call
-`fim_init()` where the measured work begins and `fim_exit(0)` where it
-ends; anything you want compared must be a file-scope `volatile` so it
-survives to the end. In `fim.yaml`, name those variables and their types
-under `observable_outputs`. Then point a campaign at it.
+Copy `benchmarks/fibonacci` and edit `main.c`: call `fim_init()` where
+the measured work begins and `fim_exit(0)` where it ends; anything you
+want compared must be a file-scope `volatile` so it survives to the end.
+A benchmark directory holds code only. Then copy `campaigns/fibonacci/`
+too: in its `fibonacci.yaml` (renamed after your benchmark), set
+`benchmark:` and name those variables and their types under
+`observable_outputs`, and the two campaigns beside it include it.
 
 The type matters: `uint64_t[64]` is compared element by element, so a
 report can say which index diverged, not just that something did.

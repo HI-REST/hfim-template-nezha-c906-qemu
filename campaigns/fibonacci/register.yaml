@@ -3,11 +3,14 @@
 # flip that lands propagates to the end; that makes it a good first run to
 # see masked and sdc in the same set of outcomes.
 #
-#   hfim golden fibonacci --config campaigns/fibonacci-register.yaml
-#   hfim run campaigns/fibonacci-register.yaml
+#   hfim run campaigns/fibonacci/register.yaml
+#
+# The benchmark and what counts as a wrong answer come from the file it
+# includes, fibonacci.yaml beside it.
+
+include: fibonacci.yaml
 
 campaign_name: fibonacci-register
-benchmark: fibonacci
 
 simulator_backend: qemu
 
