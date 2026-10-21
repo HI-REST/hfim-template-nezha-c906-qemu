@@ -9,7 +9,6 @@
 campaign_name: fibonacci-register
 benchmark: fibonacci
 
-simulator: hfim-sim-qemu@9.2.3
 simulator_backend: qemu
 
 seed: 7

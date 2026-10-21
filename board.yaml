@@ -36,6 +36,16 @@ cpu:
     num_phys_float_regs: 32
     branch_predictor: "BiMode"  # BHT(8K) + BTB + RAS
 
+# What this board is to QEMU. A campaign may state its own qemu_machine,
+# qemu_cpu or qemu_memory; otherwise these win over the simulator
+# package's defaults, and a package that does not provide the CPU stops
+# the run before it boots. c906fdv is the XuanTie fork's C906 with the
+# FPU and the vector unit (hfim-sim-qemu-xuantie).
+emulation:
+  qemu_machine: virt
+  qemu_cpu: c906fdv
+  qemu_memory: 256M
+
 cache:
   line_size: 64            # 64 bytes per cache line (confirmed in manual)
 

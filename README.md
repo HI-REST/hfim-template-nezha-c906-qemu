@@ -1,8 +1,14 @@
 # hfim-template-nezha-c906
 
 A ready-to-run HFIM setup for the Allwinner Nezha C906: RISC-V RV64,
-single core, on QEMU. This is the stable, most-exercised platform in the
-framework, and the right place to begin.
+single core, on QEMU. It runs on `hfim-sim-qemu-xuantie`, the XuanTie fork
+of QEMU, which has the real C906 CPU models; the board asks for `c906fdv`
+(the C906 with FPU and vector unit). This is the stable, most-exercised
+platform in the framework, and the right place to begin.
+
+Before this template was named `hfim-template-nezha-c906-qemu` it ran on
+upstream QEMU with a generic `rv64` CPU. Results from those runs are
+`rv64` results; do not mix them with `c906fdv` ones.
 
 **Fork this repository** (or use it as a GitHub template) to begin a
 campaign repository of your own. Nothing here is a dependency: the fork is
@@ -24,12 +30,11 @@ The build step compiles `main.c` against the injection contract and
 links it with the boot code in `startup/riscv64/`, leaving an ELF under
 `benchmarks/fibonacci/build/`. Everything after that works on the ELF.
 
-That needs a RISC-V cross compiler, which the `hfim-sim-qemu` image
-already carries. On a machine without one on `PATH`, run the build step
-inside it instead:
-
-    docker run --rm -v "$PWD/..:/w" hfim-sim-qemu:9.2.3 \
-      bash -c 'cd /w/my-campaigns && /w/hfim-sdk/build.sh benchmarks/fibonacci'
+That needs XuanTie's bare-metal compiler (`riscv64-unknown-elf-gcc`,
+XuanTie elf-newlib V3.0.1), which the `hfim-sim-qemu-xuantie` image
+carries. `hfim run` builds inside that image on its own. XuanTie publishes
+the compiler for x86-64 only, so on an Apple Silicon Mac the image cannot
+run it yet.
 
     hfim golden fibonacci --config campaigns/fibonacci-register.yaml
     hfim run campaigns/fibonacci-register.yaml

@@ -1,14 +1,16 @@
 # What this template is, and what it needs to run.
 # `hfim doctor` reads this and tells you what is missing.
 
-template: hfim-template-nezha-c906
-version: 1.0.0
-description: Allwinner Nezha C906, RISC-V RV64, single core, on QEMU.
+template: hfim-template-nezha-c906-qemu
+version: 1.1.0
+description: >-
+  Allwinner Nezha C906, RISC-V RV64, single core, on QEMU: the XuanTie
+  fork (hfim-sim-qemu-xuantie) with the real C906 models, CPU c906fdv.
 
 # Pinned so a campaign forked from this template reproduces years later.
-core: ">=1.1,<2"
-simulator: hfim-sim-qemu@9.2.3
-sdk: hfim-sdk@1.0        # what compiles a benchmark: the build script and
+core: ">=1.14,<2"
+simulator: hfim-sim-qemu-xuantie@9.0.0
+sdk: "hfim-sdk>=1.3,<2"  # what compiles a benchmark: the build script and
                          # the fim_init/fim_exit contract it links against
 
 board: board.yaml
