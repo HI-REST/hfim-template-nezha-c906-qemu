@@ -1,4 +1,4 @@
-# hfim-template-nezha-c906
+# hfim-template-nezha-c906-qemu
 
 A ready-to-run HFIM setup for the Allwinner Nezha C906: RISC-V RV64,
 single core, on QEMU. It runs on `hfim-sim-qemu-xuantie`, the XuanTie fork
@@ -10,35 +10,35 @@ Before this template was named `hfim-template-nezha-c906-qemu` it ran on
 upstream QEMU with a generic `rv64` CPU. Results from those runs are
 `rv64` results; do not mix them with `c906fdv` ones.
 
-**Fork this repository** (or use it as a GitHub template) to begin a
-campaign repository of your own. Nothing here is a dependency: the fork is
-yours to version, and the simulator and the tool are pinned by name and
-version in `hfim.yaml`, not vendored.
+Start a campaign repository of your own from it with `hfim init`, which
+copies this template into a new git repository. The copy is yours to
+version; the tool, the simulator and the SDK are pinned by name and version
+in `hfim.yaml`, not vendored, and `hfim template update` brings in this
+template's later fixes.
 
-## Ten minutes from clone to first campaign
+## From install to first campaign
 
-Install the tool, a simulator and the SDK first:
-[Install](https://github.com/HI-REST/hfim-docs/blob/main/docs/start-here/install.md)
-covers all three, and names the version to use. `hfim doctor` says what
-is still missing.
+Install hfim first: [Install](https://github.com/HI-REST/hfim-docs#install)
+names the version to use. Then:
 
-Then, from this directory:
-
-    ../hfim-sdk/build.sh benchmarks/fibonacci
-
-The build step compiles `main.c` against the injection contract and
-links it with the boot code in `startup/riscv64/`, leaving an ELF under
-`benchmarks/fibonacci/build/`. Everything after that works on the ELF.
-
-That needs XuanTie's bare-metal compiler (`riscv64-unknown-elf-gcc`,
-XuanTie elf-newlib V3.0.1), which the `hfim-sim-qemu-xuantie` image
-carries. `hfim run` builds inside that image on its own. XuanTie publishes
-the compiler for x86-64 only, so on an Apple Silicon Mac the image cannot
-run it yet.
-
+    hfim init nezha-c906-qemu my-campaigns
+    cd my-campaigns
+    hfim setup
     hfim run campaigns/fibonacci/register.yaml
 
-`hfim run` measures the golden run first: the same benchmark with no
+`hfim setup` installs what `hfim.yaml` pins, `hfim-sim-qemu-xuantie` and
+`hfim-sdk`, into `~/.hfim`, and `hfim doctor` says what is still missing.
+
+`hfim run` builds the benchmark first: it compiles `main.c` against the
+injection contract and links it with the boot code in `startup/riscv64/`,
+with XuanTie's bare-metal compiler (`riscv64-unknown-elf-gcc`, elf-newlib
+V3.0.1) inside the `hfim-sim-qemu-xuantie` image, and leaves the ELF under
+`benchmarks/fibonacci/build/`. `hfim build benchmarks/fibonacci` builds it
+alone. XuanTie publishes that compiler for x86-64 Linux only, so on an
+Apple Silicon Mac the image cannot run it yet: run on an x86-64 machine,
+or on a server with `hfim run --on <server> campaigns/fibonacci/register.yaml`.
+
+Then `hfim run` measures the golden run: the same benchmark with no
 fault, whose output every injected run is compared against. Then ten
 single-bit flips land in the integer registers, and
 `results/<campaign-id>/injections.csv` tells you what each one did.
@@ -49,7 +49,7 @@ instead.
 
 | Path | What it is |
 |---|---|
-| `hfim.yaml` | what this template is and what it pins: core range, simulator, board, startup |
+| `hfim.yaml` | what this template is and what it pins: core range, simulator, SDK, board, startup |
 | `board.yaml` | the C906 board description core reads |
 | `startup/<arch>/` | the bare-metal boot for this board: `start.S` and the linker script |
 | `modules/` | board drivers a benchmark can use: UART, clocks, C906 cache and CSR helpers |
@@ -70,11 +70,13 @@ the measured work begins and `fim_exit(0)` where it ends; anything you
 want compared must be a file-scope `volatile` so it survives to the end.
 A benchmark directory holds code only. Then copy `campaigns/fibonacci/`
 too: in its `fibonacci.yaml` (renamed after your benchmark), set
-`benchmark:` and name those variables and their types under
-`observable_outputs`, and the two campaigns beside it include it.
+`benchmark:` and name those variables under `observable_outputs`, and the
+two campaigns beside it include it.
 
-The type matters: `uint64_t[64]` is compared element by element, so a
-report can say which index diverged, not just that something did.
+Each variable's type and size come from the ELF: `uint64_t result[64]` is
+compared element by element, so a report can say which index diverged, not
+just that something did. Declare `type:` only when the toolchain gets it
+wrong.
 
 ## Results
 
@@ -92,5 +94,7 @@ Set `results_store:` in `hfim.yaml` and the `--store` flag becomes optional.
 
 ## Other templates
 
-`hfim-template-polarfire-zephyr` for the PolarFire U54 with Zephyr, and
-the gem5 templates for cache, coherence and NVM work.
+`hfim-template-polarfire-zephyr-qemu` for the PolarFire U54 with Zephyr,
+and, from hfim-core 1.15, `hfim-template-nezha-c906-gem5` for this same
+C906 on gem5: its caches, coherence between two harts, and non-volatile
+memory.
