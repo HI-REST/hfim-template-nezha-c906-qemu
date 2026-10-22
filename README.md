@@ -34,9 +34,11 @@ injection contract and links it with the boot code in `startup/riscv64/`,
 with XuanTie's bare-metal compiler (`riscv64-unknown-elf-gcc`, elf-newlib
 V3.0.1) inside the `hfim-sim-qemu-xuantie` image, and leaves the ELF under
 `benchmarks/fibonacci/build/`. `hfim build benchmarks/fibonacci` builds it
-alone. XuanTie publishes that compiler for x86-64 Linux only, so on an
-Apple Silicon Mac the image cannot run it yet: run on an x86-64 machine,
-or on a server with `hfim run --on <server> campaigns/fibonacci/register.yaml`.
+alone. XuanTie publishes that compiler for x86-64 Linux only, so the image
+is `linux/amd64` on every machine (from `hfim-sim-qemu-xuantie` 9.0.2): an
+Apple Silicon Mac runs it emulated, slower, and builds the same ELF as an
+x86-64 machine. A server runs it too, with `hfim run --on <server>
+campaigns/fibonacci/register.yaml`.
 
 Then `hfim run` measures the golden run: the same benchmark with no
 fault, whose output every injected run is compared against. Then ten
