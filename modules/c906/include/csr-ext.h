@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 #ifndef CSR_EXT_H 
 #define CSR_EXT_H 
 

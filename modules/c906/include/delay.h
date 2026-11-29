@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 #ifndef DELAY_H
 #define DELAY_H
 #include <stdint.h>

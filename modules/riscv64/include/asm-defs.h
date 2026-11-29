@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 #ifndef ASM_DEFS_H  
 #define ASM_DEFS_H  
 #if __riscv_xlen == 64

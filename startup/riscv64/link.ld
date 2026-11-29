@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /* Generic RISC-V bare-metal linker script for QEMU virt */
 ENTRY(_start)
 

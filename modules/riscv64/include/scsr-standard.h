@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 #ifndef SCSR_STANDARD_H 
 #define SCSR_STANDARD_H 
 /////////////////////////////////////////// RISC-V standard supervisor-mode csrs ////////////////////////////////////

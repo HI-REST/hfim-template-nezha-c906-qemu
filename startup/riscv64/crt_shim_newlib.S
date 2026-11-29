@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /* Pre-crt0 boot shim for the newlib runtime on QEMU virt.
  *
  * The default -nostdlib path uses start.S (FIM's own minimal startup). This

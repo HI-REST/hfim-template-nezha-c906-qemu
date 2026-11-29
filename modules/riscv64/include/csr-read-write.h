@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 #ifndef CSR_READ_WRITE_H 
 #define CSR_READ_WRITE_H 
 #include <stdint.h>

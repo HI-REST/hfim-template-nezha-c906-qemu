@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /* ***********************************************************************
  * Simple public domain implementation of the standard CRC32 checksum.
  * http://home.thep.lu.se/~bjorn/crc/crc32_simple.c

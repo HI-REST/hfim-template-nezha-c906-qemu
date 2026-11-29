@@ -1,5 +1,8 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /*
- * fibonacci — compute first 64 Fibonacci numbers iteratively.
+ * fibonacci - compute first 64 Fibonacci numbers iteratively.
  *
  * Sequential dependency chain: each number depends on the
  * previous two. A bit-flip in any intermediate value corrupts

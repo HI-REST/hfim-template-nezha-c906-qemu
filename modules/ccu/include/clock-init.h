@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /**
  * Clock control unit for Allwinner D1 
  * See: D1 User Manual chapter 3.2 

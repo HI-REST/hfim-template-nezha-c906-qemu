@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 HI-REST and the HFIM contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "modules/printf/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2019 Marco Paland, PALANDesign Hannover"
+SPDX-License-Identifier = "MIT"

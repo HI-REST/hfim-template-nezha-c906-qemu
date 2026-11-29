@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /* RISC-V bare-metal linker script for the newlib runtime on QEMU virt.
  *
  * Counterpart to link.ld (the -nostdlib script). Differences required by

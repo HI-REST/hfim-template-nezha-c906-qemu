@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /* Minimal RISC-V startup for QEMU virt bare-metal */
 .section .text.start
 .global _start
