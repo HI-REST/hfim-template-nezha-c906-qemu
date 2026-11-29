@@ -6,10 +6,6 @@ of QEMU, which has the real C906 CPU models; the board asks for `c906fdv`
 (the C906 with FPU and vector unit). This is the stable, most-exercised
 platform in the framework, and the right place to begin.
 
-Before this template was named `hfim-template-nezha-c906-qemu` it ran on
-upstream QEMU with a generic `rv64` CPU. Results from those runs are
-`rv64` results; do not mix them with `c906fdv` ones.
-
 Start a campaign repository of your own from it with `hfim init`, which
 copies this template into a new git repository. The copy is yours to
 version; the tool, the simulator and the SDK are pinned by name and version
@@ -18,7 +14,7 @@ template's later fixes.
 
 ## From install to first campaign
 
-Install hfim first: [Install](https://github.com/HI-REST/hfim-docs#install)
+Install hfim first: the [manual](https://hi-rest.github.io/hfim/manual/README.html)
 names the version to use. Then:
 
     hfim init nezha-c906-qemu my-campaigns
@@ -52,7 +48,7 @@ instead.
 | Path | What it is |
 |---|---|
 | `hfim.yaml` | what this template is and what it pins: core range, simulator, SDK, board, startup |
-| `board.yaml` | the C906 board description core reads |
+| `board.yaml` | the C906 board description hfim reads |
 | `startup/<arch>/` | the bare-metal boot for this board: `start.S` and the linker script |
 | `modules/` | board drivers a benchmark can use: UART, clocks, C906 cache and CSR helpers |
 | `benchmarks/fibonacci/` | one benchmark: its code, `main.c`, and nothing else |
@@ -82,7 +78,7 @@ wrong.
 
 ## Results
 
-The small tier of a campaign is committed with your fork: `injections.csv`,
+The small tier of a campaign is committed with your campaign repository: `injections.csv`,
 the faultlist, metadata, provenance, the report. That is what makes a run
 readable and comparable months later.
 
@@ -97,6 +93,6 @@ Set `results_store:` in `hfim.yaml` and the `--store` flag becomes optional.
 ## Other templates
 
 `hfim-template-polarfire-zephyr-qemu` for the PolarFire U54 with Zephyr,
-and, from hfim-core 1.15, `hfim-template-nezha-c906-gem5` for this same
+and, from hfim 1.15, `hfim-template-nezha-c906-gem5` for this same
 C906 on gem5: its caches, coherence between two harts, and non-volatile
 memory.
